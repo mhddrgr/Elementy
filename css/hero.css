@@ -23,17 +23,16 @@
 
    CONTENTS
    1. Settings
-   2. Page basics
+   2. Page basics: full screen, with no gaps at the edges
    3. The track
    4. One slide
    5. The link, the photo and the hover zoom
    6. The text and the button
    7. The dots (slide navigation at the bottom centre)
-   8. Mouse drag and smooth dots (set by the optional script)
-   9. Text fade-in (modern browsers only)
-   10. Phones
-   11. Reduced motion
-   12. A helper for hidden text
+   8. Movement: hover effects pause while the slider moves
+   9. Phones
+   10. Reduced motion
+   11. A helper for hidden text
    ========================================================================== */
 
 
@@ -74,19 +73,28 @@
 
 /* --------------------------------------------------------------------------
    2. PAGE BASICS
+   The slider fills the whole screen. The page colour below shows in any gap
+   at the edges, so it always matches the slider.
    -------------------------------------------------------------------------- */
+
+html {
+  height: 100%;
+  background: #0b0b0c;
+}
 
 /* Browsers add a small margin (about 8px) around each page. Removing it lets
    the slider touch all four edges. Delete this block if your page already does it. */
 body {
+  height: 100%;
   margin: 0;
+  background: #0b0b0c;
 }
 
 .hero {
   position: relative;                 /* lets the parts inside place themselves */
-  width: 100%;
-  height: 100vh;                      /* full screen height (older browsers use this line) */
-  height: 100dvh;                     /* full height, adjusted for phone browser bars */
+  width: 100%;                        /* the full width of the screen */
+  height: 100vh;                      /* the full height (older browsers use this line) */
+  height: 100dvh;                     /* the full height, adjusted for phone browser bars */
   overflow: hidden;                   /* hide anything that sticks out */
   background: var(--hero-ink);
   color: var(--hero-text);
@@ -141,7 +149,7 @@ body {
 
 /* --------------------------------------------------------------------------
    4. ONE SLIDE
-   Each slide is exactly as wide and as tall as the hero.
+   Each slide is exactly as wide and as tall as the hero, so it fills the screen.
    -------------------------------------------------------------------------- */
 
 .hero__slide {
@@ -203,11 +211,16 @@ body {
   );
 }
 
-/* Hover, or keyboard focus, anywhere on the slide zooms the photo.
-   The rule sits on .hero__slide, the parent of everything inside it, so moving
-   the mouse over the text or the button does not switch the zoom off. */
-.hero__slide:hover .hero__image,
-.hero__slide:focus-within .hero__image {
+/* Mouse and trackpad only: hovering a slide slowly zooms its photo.
+   Touch screens skip this block, so a tap can never leave the zoom switched on. */
+@media (hover: hover) and (pointer: fine) {
+  .hero__slide:hover .hero__image {
+    transform: scale(var(--hero-zoom));
+  }
+}
+
+/* Keyboard users get the same zoom when a slide's link has keyboard focus */
+.hero__slide:has(.hero__link:focus-visible) .hero__image {
   transform: scale(var(--hero-zoom));
 }
 
@@ -216,13 +229,20 @@ body {
    6. THE TEXT AND THE BUTTON
    -------------------------------------------------------------------------- */
 
-/* The box that holds the text, placed at the bottom left */
+/* The box that holds the text, placed at the bottom left. It rises in once
+   when the page opens, and it does not move while you scroll. */
 .hero__content {
   position: absolute;
   z-index: 2;                         /* above the dark fade */
   left: var(--hero-gutter);
   bottom: var(--hero-bottom);
   width: min(40rem, calc(100% - (var(--hero-gutter) * 2)));  /* never wider than 40rem */
+  animation: hero-text-in 1.1s var(--hero-ease) 0.2s both;
+}
+
+@keyframes hero-text-in {
+  from { opacity: 0; transform: translate3d(0, 1rem, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* The small label above the title, for example "01 · Earth" */
@@ -254,7 +274,7 @@ body {
   color: var(--hero-muted);
 }
 
-/* The button: an outline that fills with white on hover */
+/* The button: an outline that fills with white when a slide is hovered */
 .hero__cta {
   display: inline-flex;               /* a box that lines its contents up in a row */
   align-items: center;                /* centre the contents up and down */
@@ -273,9 +293,17 @@ body {
     color 0.5s var(--hero-ease);
 }
 
-/* Hover or keyboard focus anywhere on the slide: the button fills with white */
-.hero__slide:hover .hero__cta,
-.hero__slide:focus-within .hero__cta {
+/* Mouse and trackpad only: the button fills with white when a slide is hovered */
+@media (hover: hover) and (pointer: fine) {
+  .hero__slide:hover .hero__cta {
+    background-color: var(--hero-text);
+    border-color: var(--hero-text);
+    color: var(--hero-ink);
+  }
+}
+
+/* Keyboard users get the same look when a slide's link has keyboard focus */
+.hero__slide:has(.hero__link:focus-visible) .hero__cta {
   background-color: var(--hero-text);
   border-color: var(--hero-text);
   color: var(--hero-ink);
@@ -325,8 +353,14 @@ body {
   transition: background-color 0.4s var(--hero-ease);
 }
 
-/* Hover or keyboard focus: the dot brightens */
-.hero__dot:hover::before,
+/* Mouse and trackpad: the dot brightens under the pointer */
+@media (hover: hover) and (pointer: fine) {
+  .hero__dot:hover::before {
+    background: var(--hero-text);
+  }
+}
+
+/* Keyboard focus: the dot brightens too */
 .hero__dot:focus-visible::before {
   background: var(--hero-text);
 }
@@ -374,43 +408,33 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   8. MOUSE DRAG AND SMOOTH DOTS (set by the optional script)
+   8. MOVEMENT: HOVER EFFECTS PAUSE WHILE THE SLIDER MOVES
+   Whenever the slides move (a swipe, a wheel turn, a mouse drag or a dot glide),
+   the optional script adds the class "is-scrolling" to the track. The rules
+   below then hold the buttons and photos in their resting look, with no
+   transitions. Nothing animates while the slides pass, so nothing resets.
+   When the movement stops, the hover effects come back and animate in as usual.
+   Without the script, these rules never apply.
    -------------------------------------------------------------------------- */
 
-/* While the mouse button is held down on the slides, the script adds "is-dragging" */
-.hero__track.is-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none;             /* let the slides follow the mouse freely */
+.hero__track.is-scrolling .hero__image,
+.hero__track.is-scrolling .hero__cta {
+  transition: none;
 }
 
-/* For a moment after a dot is clicked, the script adds "is-gliding", so the jump glides */
-.hero__track.is-gliding {
-  scroll-behavior: smooth;
+.hero__track.is-scrolling .hero__slide .hero__image {
+  transform: scale(1);
+}
+
+.hero__track.is-scrolling .hero__slide .hero__cta {
+  background-color: transparent;
+  border-color: var(--hero-line);
+  color: var(--hero-text);
 }
 
 
 /* --------------------------------------------------------------------------
-   9. TEXT FADE-IN (modern browsers only)
-   As a slide comes into view, its text fades in and settles into place.
-   Browsers without scroll-driven animations simply show the text straight away.
-   -------------------------------------------------------------------------- */
-
-@supports (animation-timeline: view()) {
-  .hero__content {
-    animation: hero-text-in linear both;  /* name, timing, and keep the final state */
-    animation-timeline: view(x);          /* driven by sideways scrolling, not by the clock */
-    animation-range: entry 0% entry 70%; /* play while the slide is arriving */
-  }
-}
-
-@keyframes hero-text-in {
-  from { opacity: 0; transform: translate3d(0, 1rem, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-
-/* --------------------------------------------------------------------------
-   10. PHONES (screens up to 40rem, about 640px wide)
+   9. PHONES (screens up to 40rem, about 640px wide)
    -------------------------------------------------------------------------- */
 
 @media (max-width: 40rem) {
@@ -421,16 +445,15 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   11. REDUCED MOTION
-   Visitors who ask their device for less motion get no zoom, no fade and no
-   button or dot animation. The highlight still follows the scroll position,
+   10. REDUCED MOTION
+   Visitors who ask their device for less motion get no zoom, no rising text
+   and no button animation. The highlight still follows the scroll position,
    because that is a direct result of the visitor's own scrolling.
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   .hero__image,
   .hero__cta,
-  .hero__content,
   .hero__dot::before,
   .hero__highlight {
     transition: none;
@@ -440,19 +463,20 @@ body {
     animation: none;
   }
 
-  .hero__slide:hover .hero__image,
-  .hero__slide:focus-within .hero__image {
-    transform: scale(1);
-  }
-
   .hero__track.is-gliding {
     scroll-behavior: auto;
   }
 }
 
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .hero__slide:hover .hero__image {
+    transform: scale(1);
+  }
+}
+
 
 /* --------------------------------------------------------------------------
-   12. A HELPER: HIDDEN TEXT
+   11. A HELPER: HIDDEN TEXT
    Text that screen readers can read but that nobody sees on the screen.
    Use it with class="visually-hidden".
    -------------------------------------------------------------------------- */

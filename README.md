@@ -6,12 +6,12 @@ A minimal, full-screen hero slider built with plain HTML and CSS. Each slide is 
 
 ## Features
 
-- One full-screen slide per screen, with snapping
+- One full-screen slide per screen, with snapping, filling the whole width and height of the screen
 - Dots at the bottom centre of the main slider page: click one to jump to its slide, and the current slide is highlighted
 - Touch swipe and trackpad scrolling, with no script
 - Optional mouse wheel, mouse drag and smooth dot clicks (one small script)
 - Each slide links to its own detail page
-- Subtle motion: a slow photo zoom on hover, a soft text fade as slides arrive, and a reduced-motion setting that switches it all off
+- Calm motion: the text rises in once when the page opens, and photos zoom slightly on hover with a mouse or trackpad. Hover effects pause while the slides move, so nothing resets as you scroll
 - Commented code and BEM class names, so it is easy to read and change
 - No frameworks. The core is HTML and CSS only
 
@@ -22,7 +22,7 @@ A minimal, full-screen hero slider built with plain HTML and CSS. Each slide is 
 | `index.html` | The main slider page, with the slider and its dots. The slider sits between the `HERO SLIDER` comments |
 | `css/hero.css` | The slider's styles, including the dots. It needs no other stylesheet |
 | `css/detail.css` | The styles for the detail pages. The detail pages have no dots |
-| `js/slider-controls.js` | Optional. Adds mouse wheel, mouse drag and smooth dot clicks |
+| `js/slider-controls.js` | Optional. Adds mouse wheel, mouse drag, smooth dot clicks and the pause of hover effects while the slides move |
 | `slides/slide-1.html` to `slide-4.html` | One detail page per slide |
 
 ## Use the slider in your project
@@ -38,7 +38,7 @@ A minimal, full-screen hero slider built with plain HTML and CSS. Each slide is 
    <link rel="stylesheet" href="css/hero.css">
    ```
 
-4. Optional: for mouse wheel, mouse drag and smooth dot clicks, copy `js/slider-controls.js` and add this just before `</body>`:
+4. Optional: for mouse wheel, mouse drag, smooth dot clicks and the pause of hover effects while the slides move, copy `js/slider-controls.js` and add this just before `</body>`:
 
    ```html
    <script src="js/slider-controls.js" defer></script>
@@ -55,7 +55,7 @@ Change the paths if your files live in other folders.
 
 ## Browser support
 
-The slider works in modern browsers. The highlighted dot and the text fade follow the scroll position using scroll-driven animations, which current Chromium-based browsers support. Elsewhere, the highlight moves to the dot you click and the text is shown straight away.
+The slider works in modern browsers. The highlighted dot follows the scroll position using scroll-driven animations, which current Chromium-based browsers support. Elsewhere, the highlight moves to the dot you click. Touch screens get no hover effects, so a tap never leaves a zoom switched on.
 
 ## License
 

@@ -6,11 +6,13 @@
    1. Mouse wheel: scroll up or down to move to the previous or next slide.
    2. Mouse drag: hold the left mouse button and drag the slides sideways.
    3. Smooth dots: clicking a dot glides to its slide instead of jumping.
+   4. Calm movement: while the slides move, the hover effects pause, so the
+      photos and buttons do not reset as the slides pass under the mouse.
 
    WHAT YOU DO NOT NEED IT FOR
    Touch screens (swipe), trackpads (sideways swipe) and the dots themselves
-   all work without this script. It only adds the three things above. To keep
-   a page pure HTML and CSS, delete the <script> line in index.html.
+   all work without this script. To keep a page pure HTML and CSS, delete the
+   <script> line in index.html.
 
    HOW TO USE IT
    Put this line just before </body> on your page:
@@ -153,4 +155,21 @@
       }, 1000);
     });
   }
+
+  // ---------- 4. Calm movement ----------
+
+  // Every scroll (a swipe, a wheel turn, a drag or a dot glide) fires a "scroll"
+  // event. While the scrolling lasts, the track gets the class "is-scrolling".
+  // hero.css reads that class and pauses the hover effects, so nothing resets as
+  // the slides move under the mouse. The class is removed 200 milliseconds after
+  // the last scroll, and the hover effects come back.
+  var scrollTimer = null;
+
+  track.addEventListener('scroll', function () {
+    track.classList.add('is-scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () {
+      track.classList.remove('is-scrolling');
+    }, 200);
+  }, { passive: true });
 })();

@@ -1,0 +1,270 @@
+/* ==========================================================================
+   DETAIL PAGE  |  file: detail.css
+   ==========================================================================
+
+   WHAT THIS FILE DOES
+   Styles the page that opens when a slide is clicked (slides/slide-1.html and
+   the other slide pages): a full-screen photo, a title, a short text, a
+   feature list, and a top bar with a "back" link.
+
+   HOW TO REUSE IT
+   Link it in a page's <head>:
+        <link rel="stylesheet" href="../css/detail.css">
+   ("../" means "go up one folder", because the slide pages live in slides/.)
+   This file does not need any other stylesheet.
+
+   CONTENTS
+   1. Settings
+   2. Page basics
+   3. The photo and the dark fades
+   4. The top bar (back link and counter)
+   5. The text block
+   6. Entrance motion (plays once, when the page opens)
+   7. Reduced motion
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. SETTINGS
+   Change these values to restyle the detail page.
+   -------------------------------------------------------------------------- */
+
+.detail {
+  --detail-ink: #0b0b0c;                      /* background colour */
+  --detail-text: #f4f4f1;                     /* main text colour */
+  --detail-muted: rgba(244, 244, 241, 0.78);  /* softer text: labels and paragraph */
+  --detail-line: rgba(244, 244, 241, 0.22);   /* thin divider lines */
+  --detail-gutter: clamp(1.25rem, 5vw, 5rem); /* space from the left and right edges */
+  --detail-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto,
+                 Helvetica, Arial, sans-serif;
+  --detail-ease: cubic-bezier(0.22, 0.61, 0.36, 1);  /* the feel of movement */
+}
+
+
+/* --------------------------------------------------------------------------
+   2. PAGE BASICS
+   -------------------------------------------------------------------------- */
+
+/* Remove the browser's default page margin and match the page colour */
+html,
+body {
+  margin: 0;
+  background: #0b0b0c;
+}
+
+/* The page wrapper: it fills the screen and stacks its parts */
+.detail {
+  position: relative;
+  display: flex;
+  flex-direction: column;             /* stack the children from top to bottom */
+  justify-content: flex-end;          /* push them toward the bottom */
+  min-height: 100vh;                  /* at least as tall as the screen */
+  min-height: 100dvh;                 /* same, adjusted for phone browser bars */
+  overflow: hidden;                   /* hide anything that sticks out */
+  isolation: isolate;                 /* keeps the layers inside in the right order */
+  background: var(--detail-ink);
+  color: var(--detail-text);
+  font-family: var(--detail-font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Padding and borders count inside the width */
+.detail,
+.detail *,
+.detail *::before,
+.detail *::after {
+  box-sizing: border-box;
+}
+
+/* Keyboard users see a thin outline on whatever they focus */
+.detail :focus-visible {
+  outline: 1px solid var(--detail-text);
+  outline-offset: 4px;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. THE PHOTO AND THE DARK FADES
+   -------------------------------------------------------------------------- */
+
+/* The photo. z-index: -2 puts it behind everything else on the page. */
+.detail__image {
+  position: absolute;
+  inset: 0;                           /* stretch over the whole page */
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                  /* crop the photo instead of squashing it */
+}
+
+/* Two soft fades laid over the photo: a light one from the top, so the back
+   link reads, and a darker one from the bottom, so the text reads. */
+.detail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;                        /* above the photo, below the text */
+  background:
+    linear-gradient(180deg, rgba(11, 11, 12, 0.55) 0%, rgba(11, 11, 12, 0) 22%),
+    linear-gradient(
+      0deg,                           /* the colour change runs from bottom to top */
+      rgba(11, 11, 12, 0.88) 0%,
+      rgba(11, 11, 12, 0.35) 42%,
+      rgba(11, 11, 12, 0) 66%
+    );
+}
+
+
+/* --------------------------------------------------------------------------
+   4. THE TOP BAR (back link and counter)
+   -------------------------------------------------------------------------- */
+
+.detail__bar {
+  position: absolute;                 /* floats over the top of the page */
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;     /* back link on the left, counter on the right */
+  gap: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) var(--detail-gutter);
+}
+
+/* "01 / 04" */
+.detail__count {
+  color: var(--detail-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums; /* digits take the same width, so they line up */
+}
+
+/* The back link: small capitals with a line that draws in underneath on hover */
+.detail__back {
+  padding-bottom: 0.25rem;
+  color: var(--detail-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
+  /* The underline is a thin background line that starts at 0% width (invisible) */
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;       /* the line sits at the bottom of the link */
+  background-size: 0% 1px;           /* 0% wide means no line yet */
+  transition: background-size 0.6s var(--detail-ease);
+}
+
+.detail__back:hover,
+.detail__back:focus-visible {
+  background-size: 100% 1px;          /* 100% wide means the full underline appears */
+}
+
+
+/* --------------------------------------------------------------------------
+   5. THE TEXT BLOCK
+   -------------------------------------------------------------------------- */
+
+/* The box that holds the words. It sits above the photo and the fades. */
+.detail__content {
+  position: relative;
+  max-width: 44rem;                   /* never wider than this, which is easier to read */
+  padding: clamp(7rem, 24vh, 11rem) var(--detail-gutter) clamp(3rem, 9vh, 5rem);
+}
+
+/* The small label above the title, for example "01 · Earth" */
+.detail__eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--detail-muted);
+}
+
+/* The big title */
+.detail__title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.75rem, 7vw, 5.75rem);
+  font-weight: 300;                   /* light weight: calm and minimal */
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;                 /* splits long titles into even lines */
+}
+
+/* The paragraph under the title */
+.detail__text {
+  max-width: 38ch;
+  margin: 0 0 3rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--detail-muted);
+}
+
+/* The feature list: a row of labels, each with a thin line above it */
+.detail__chips {
+  display: grid;                      /* lay the items out in columns */
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));  /* as many columns as fit */
+  gap: 1.5rem;
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;                   /* remove the bullet points */
+}
+
+.detail__chips li {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--detail-line);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. ENTRANCE MOTION
+   The page settles in once when it opens, and each part follows the one above.
+   "both" keeps the starting state during the delay, so nothing flashes.
+   -------------------------------------------------------------------------- */
+
+@keyframes detail-photo-in {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes detail-rise {
+  from { opacity: 0; transform: translate3d(0, 0.75rem, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.detail__image   { animation: detail-photo-in 1.8s var(--detail-ease) both; }
+.detail__bar     { animation: detail-rise 0.9s var(--detail-ease) 0.1s both; }
+.detail__eyebrow { animation: detail-rise 0.9s var(--detail-ease) 0.2s both; }
+.detail__title   { animation: detail-rise 0.9s var(--detail-ease) 0.3s both; }
+.detail__text    { animation: detail-rise 0.9s var(--detail-ease) 0.4s both; }
+.detail__chips   { animation: detail-rise 0.9s var(--detail-ease) 0.5s both; }
+
+
+/* --------------------------------------------------------------------------
+   7. REDUCED MOTION
+   Visitors who ask their device for less motion see the page appear at once.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .detail__image,
+  .detail__bar,
+  .detail__eyebrow,
+  .detail__title,
+  .detail__text,
+  .detail__chips {
+    animation: none;
+  }
+
+  .detail__back {
+    transition: none;
+  }
+}

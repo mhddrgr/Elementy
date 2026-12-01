@@ -1,0 +1,161 @@
+<!doctype html>
+<!--
+  =====================================================================
+  HOME PAGE: Elementy, a full-screen hero slider
+  ---------------------------------------------------------------------
+  Files this page uses:
+    css/hero.css              the slider's styles (copy this file to reuse it)
+    js/slider-controls.js     OPTIONAL: mouse wheel, mouse drag, smooth dots
+    slides/slide-N.html       the page that each slide opens
+  To reuse the slider elsewhere, copy the block from "HERO SLIDER: START"
+  to "HERO SLIDER: END" below, plus css/hero.css.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <!-- Tells the browser which letters to use (needed for symbols such as the middle dot) -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page fit phone screens instead of showing a tiny desktop page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- The text shown on the browser tab -->
+  <title>Elementy | Hero Slider</title>
+
+  <!-- A short summary that search engines may show under the title -->
+  <meta name="description" content="Elementy: a minimal full-screen hero slider built with plain HTML and CSS. Four slides, each linked to its own page.">
+
+  <!-- FONT: Manrope from Google Fonts. The "preconnect" lines open the connection early, so the font loads sooner. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&amp;display=swap">
+
+  <!-- STYLES: the slider's look. Everything about the slider lives in this one file. -->
+  <link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+
+  <!-- Hidden main heading: screen readers announce it first, and it is not shown on screen -->
+  <h1 class="visually-hidden">Elementy featured elements</h1>
+
+  <!-- ==================== HERO SLIDER: START ==================== -->
+
+  <!-- SECTION: the outer box of the slider. Its styles come from .hero in hero.css.
+       aria-roledescription and aria-label tell screen readers that this is a carousel. -->
+  <section class="hero" aria-roledescription="carousel" aria-label="Featured elements">
+
+    <!-- TRACK: the row that holds all the slides side by side.
+         It scrolls with a touch swipe or a trackpad. tabindex="0" lets keyboard users reach it. -->
+    <div class="hero__track" role="region" aria-label="Slides (scroll sideways)" tabindex="0">
+
+      <!-- ---------- SLIDE 1: Earth ----------
+           HOW TO ADD A SLIDE: copy this whole block and paste it after the last slide.
+           Then change the id, the photo, the text and the link (href).
+           Every id must be different on the page, for example slide-5. -->
+      <div class="hero__slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 of 4: Earth">
+
+        <!-- LINK: the whole slide is clickable. href="..." is the page it opens.
+             draggable="false" stops the browser from dragging the link as a file. -->
+        <a class="hero__link" href="slides/slide-1.html" draggable="false">
+
+          <!-- PHOTO (from the internet, via Unsplash):
+               src           = the default photo
+               srcset        = the same photo in several sizes, so phones download a smaller file
+               sizes         = "100vw" means "as wide as the whole screen"
+               alt           = a short description, read aloud by screen readers
+               fetchpriority = "high" asks the browser to load this photo first
+               draggable     = "false" stops the photo being dragged on its own -->
+          <img class="hero__image" fetchpriority="high" draggable="false"
+               src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;q=80&amp;w=1600"
+               srcset="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;q=80&amp;w=800 800w, https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;q=80&amp;w=1600 1600w, https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;q=80&amp;w=2400 2400w"
+               sizes="100vw"
+               alt="Misty green hills and a winding road under a warm evening sky">
+
+          <!-- TEXT that sits on top of the photo -->
+          <div class="hero__content">
+            <!-- Small label above the title -->
+            <p class="hero__eyebrow">01 · Earth</p>
+            <!-- The big title. It is a level 2 heading; the hidden h1 at the top is the page's main heading. -->
+            <h2 class="hero__title">Rooted in the Earth</h2>
+            <p class="hero__text">Stone, soil and forest: the ground everything is built on. Steady, patient and made to last.</p>
+            <!-- The button look. The whole slide is the real link, so this span only decorates. -->
+            <span class="hero__cta">Explore <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- ---------- SLIDE 2: Water ---------- -->
+      <div class="hero__slide" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4: Water">
+        <a class="hero__link" href="slides/slide-2.html" draggable="false">
+          <!-- loading="lazy" = download this photo only when it is close to the screen -->
+          <img class="hero__image" loading="lazy" draggable="false"
+               src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&amp;fit=crop&amp;q=80&amp;w=1600"
+               srcset="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&amp;fit=crop&amp;q=80&amp;w=800 800w, https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&amp;fit=crop&amp;q=80&amp;w=1600 1600w, https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&amp;fit=crop&amp;q=80&amp;w=2400 2400w"
+               sizes="100vw"
+               alt="Aerial view of turquoise sea breaking on a sandy shore">
+          <div class="hero__content">
+            <p class="hero__eyebrow">02 · Water</p>
+            <h2 class="hero__title">Flow with the current</h2>
+            <p class="hero__text">Fluid, adaptive experiences that move with the people who use them.</p>
+            <span class="hero__cta">Explore <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- ---------- SLIDE 3: Fire ---------- -->
+      <div class="hero__slide" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 of 4: Fire">
+        <a class="hero__link" href="slides/slide-3.html" draggable="false">
+          <img class="hero__image" loading="lazy" draggable="false"
+               src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=1600"
+               srcset="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=800 800w, https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=1600 1600w, https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=2400 2400w"
+               sizes="100vw"
+               alt="Orange sunset glowing over a still lake and a wooden pier">
+          <div class="hero__content">
+            <p class="hero__eyebrow">03 · Fire</p>
+            <h2 class="hero__title">Ignite your momentum</h2>
+            <p class="hero__text">Bold energy and warm light that turn a spark of an idea into real action.</p>
+            <span class="hero__cta">Explore <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- ---------- SLIDE 4: Air ---------- -->
+      <div class="hero__slide" id="slide-4" role="group" aria-roledescription="slide" aria-label="4 of 4: Air">
+        <a class="hero__link" href="slides/slide-4.html" draggable="false">
+          <img class="hero__image" loading="lazy" draggable="false"
+               src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&amp;fit=crop&amp;q=80&amp;w=1600"
+               srcset="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&amp;fit=crop&amp;q=80&amp;w=800 800w, https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&amp;fit=crop&amp;q=80&amp;w=1600 1600w, https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&amp;fit=crop&amp;q=80&amp;w=2400 2400w"
+               sizes="100vw"
+               alt="Bright blue sky above a sea of soft white clouds">
+          <div class="hero__content">
+            <p class="hero__eyebrow">04 · Air</p>
+            <h2 class="hero__title">Open to what's next</h2>
+            <p class="hero__text">Light, open space and room to breathe, so the next idea has somewhere to land.</p>
+            <span class="hero__cta">Explore <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- DOTS: slide navigation at the bottom centre. Each dot is a link to its slide, so it works
+         with a click or a keyboard even without any script. The highlighted dot is drawn by hero.css. -->
+    <nav class="hero__dots" aria-label="Choose a slide">
+      <a class="hero__dot" href="#slide-1" aria-label="Slide 1: Earth"></a>
+      <a class="hero__dot" href="#slide-2" aria-label="Slide 2: Water"></a>
+      <a class="hero__dot" href="#slide-3" aria-label="Slide 3: Fire"></a>
+      <a class="hero__dot" href="#slide-4" aria-label="Slide 4: Air"></a>
+      <!-- The highlight: a marker that moves to the dot of the slide on screen -->
+      <span class="hero__highlight" aria-hidden="true"></span>
+    </nav>
+  </section>
+
+  <!-- ==================== HERO SLIDER: END ==================== -->
+
+  <!-- OPTIONAL: mouse wheel, mouse drag and smooth dot clicks. Touch, trackpads and the
+       dots already work without this line. Delete the line to keep the page pure HTML and CSS. -->
+  <script src="js/slider-controls.js" defer></script>
+
+</body>
+</html>

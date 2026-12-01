@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Tells the browser which letters to use -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- The text shown on the browser tab -->
+  <title>Ignite your momentum | Elementy</title>
+
+  <!-- A short summary that search engines may show under the title -->
+  <meta name="description" content="Fire: bold energy and warm light that turn ideas into action.">
+
+  <!-- FONT: the same Manrope font as the home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&amp;display=swap">
+
+  <!-- STYLES: "../" means "go up one folder" (out of slides/, then into css/) -->
+  <link rel="stylesheet" href="../css/detail.css">
+</head>
+<body>
+
+  <!-- DETAIL PAGE: the page that opens when this slide is clicked -->
+  <main class="detail">
+
+    <!-- The full-screen photo, the same picture as on the home page -->
+    <img class="detail__image"
+         src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=1600"
+         srcset="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=800 800w, https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=1600 1600w, https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&amp;fit=crop&amp;q=80&amp;w=2400 2400w"
+         sizes="100vw"
+         alt="Orange sunset glowing over a still lake and a wooden pier">
+
+    <!-- TOP BAR: the back link and the slide counter -->
+    <header class="detail__bar">
+      <!-- "../index.html#slide-3" means: go back to the home page and jump to slide 3 -->
+      <a class="detail__back" href="../index.html#slide-3">&larr; Back to slider</a>
+      <span class="detail__count">03 / 04</span>
+    </header>
+
+    <!-- TEXT: the words for this slide -->
+    <article class="detail__content">
+      <p class="detail__eyebrow">03 · Fire</p>
+      <h1 class="detail__title">Ignite your momentum</h1>
+      <p class="detail__text">Fire is energy made visible. Bold contrast and warm light turn a spark of an idea into fast, decisive action.</p>
+
+      <!-- FEATURE LIST: each <li> is one item -->
+      <ul class="detail__chips">
+        <li>Bold contrast</li>
+        <li>Fast delivery</li>
+        <li>Warm energy</li>
+      </ul>
+    </article>
+
+  </main>
+</body>
+</html>

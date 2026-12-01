@@ -16,6 +16,12 @@
       comment down to the "HERO SLIDER: END" comment.
    This file does not need any other stylesheet.
 
+   COVERING THE WHOLE SCREEN
+   By default the slider covers the whole screen ("position: fixed" with
+   "inset: 0"). To place it inside a normal section of a page instead, change
+   "position" in the .hero block to "relative", and give .hero a height, for
+   example "height: 100dvh;" or "height: 600px;".
+
    HOW THE NAMES WORK (BEM, a naming style that keeps CSS tidy)
    - Every class starts with "hero", so it cannot clash with your own CSS.
    - Two underscores "__" split a part from the block: hero__title is the
@@ -23,16 +29,17 @@
 
    CONTENTS
    1. Settings
-   2. Page basics: full screen, with no gaps at the edges
-   3. The track
-   4. One slide
-   5. The link, the photo and the hover zoom
-   6. The text and the button
-   7. The dots (slide navigation at the bottom centre)
-   8. Movement: hover effects pause while the slider moves
-   9. Phones
-   10. Reduced motion
-   11. A helper for hidden text
+   2. Page basics: no margins, and no gaps at the edges
+   3. The hero box
+   4. The track
+   5. One slide
+   6. The link, the photo and the hover zoom
+   7. The text and the button
+   8. The dots (slide navigation at the bottom centre)
+   9. Movement: hover effects pause while the slider moves
+   10. Phones
+   11. Reduced motion
+   12. A helper for hidden text
    ========================================================================== */
 
 
@@ -70,31 +77,48 @@
   --hero-zoom: 1.03;
 }
 
+/* Touch screens: bigger dots, so each one is easy to tap with a finger.
+   44px is the size most touch guidelines recommend as the minimum. */
+@media (pointer: coarse) {
+  .hero {
+    --hero-dot: 2.75rem;
+  }
+}
+
 
 /* --------------------------------------------------------------------------
    2. PAGE BASICS
-   The slider fills the whole screen. The page colour below shows in any gap
-   at the edges, so it always matches the slider.
+   Browsers add a small margin (about 8px) around each page, and a scrollbar
+   when a page is taller than the screen. Both are removed here, so the slider
+   covers the screen from edge to edge. Delete these rules if your page already
+   handles them.
    -------------------------------------------------------------------------- */
 
 html {
-  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0b0b0c;           /* the colour behind the slider, in any gap */
+  color-scheme: dark;            /* dark scrollbars and controls, if any appear */
+  overscroll-behavior: none;     /* stops phones from bouncing the page past the slider */
+}
+
+body {
+  margin: 0;
+  padding: 0;
   background: #0b0b0c;
 }
 
-/* Browsers add a small margin (about 8px) around each page. Removing it lets
-   the slider touch all four edges. Delete this block if your page already does it. */
-body {
-  height: 100%;
-  margin: 0;
-  background: #0b0b0c;
-}
+
+/* --------------------------------------------------------------------------
+   3. THE HERO BOX
+   The outer frame. "position: fixed" pins it to the screen, and "inset: 0"
+   stretches it to the top, right, bottom and left edges. It always matches the
+   visible screen, even when a phone's address bar appears or disappears.
+   -------------------------------------------------------------------------- */
 
 .hero {
-  position: relative;                 /* lets the parts inside place themselves */
-  width: 100%;                        /* the full width of the screen */
-  height: 100vh;                      /* the full height (older browsers use this line) */
-  height: 100dvh;                     /* the full height, adjusted for phone browser bars */
+  position: fixed;
+  inset: 0;
   overflow: hidden;                   /* hide anything that sticks out */
   background: var(--hero-ink);
   color: var(--hero-text);
@@ -121,7 +145,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   3. THE TRACK
+   4. THE TRACK
    A row of slides side by side. The row scrolls sideways.
    -------------------------------------------------------------------------- */
 
@@ -148,7 +172,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   4. ONE SLIDE
+   5. ONE SLIDE
    Each slide is exactly as wide and as tall as the hero, so it fills the screen.
    -------------------------------------------------------------------------- */
 
@@ -163,7 +187,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   5. THE LINK, THE PHOTO AND THE HOVER ZOOM
+   6. THE LINK, THE PHOTO AND THE HOVER ZOOM
    The whole slide is one link. Clicking anywhere on it opens that slide's page.
    -------------------------------------------------------------------------- */
 
@@ -175,6 +199,8 @@ body {
   isolation: isolate;                 /* keeps the layers inside in the right order */
   color: var(--hero-text);
   text-decoration: none;
+  touch-action: manipulation;                 /* taps respond at once, with no double-tap zoom delay */
+  -webkit-tap-highlight-color: transparent;   /* no grey or blue flash when a slide is tapped */
 }
 
 /* Keyboard focus: a thin frame just inside the slide */
@@ -226,7 +252,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   6. THE TEXT AND THE BUTTON
+   7. THE TEXT AND THE BUTTON
    -------------------------------------------------------------------------- */
 
 /* The box that holds the text, placed at the bottom left. It rises in once
@@ -311,7 +337,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   7. THE DOTS (slide navigation at the bottom centre)
+   8. THE DOTS (slide navigation at the bottom centre)
    Each dot is a link to its slide. The highlighted dot is a marker that slides
    along the row. It follows the scroll position, so swipes move it too.
    -------------------------------------------------------------------------- */
@@ -332,6 +358,8 @@ body {
   display: block;
   width: var(--hero-dot);
   height: var(--hero-dot);
+  touch-action: manipulation;                 /* taps respond at once, with no double-tap zoom delay */
+  -webkit-tap-highlight-color: transparent;   /* no grey or blue flash when a dot is tapped */
 }
 
 /* Shared positioning for the visible dot and for the highlight */
@@ -408,7 +436,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   8. MOVEMENT: HOVER EFFECTS PAUSE WHILE THE SLIDER MOVES
+   9. MOVEMENT: HOVER EFFECTS PAUSE WHILE THE SLIDER MOVES
    Whenever the slides move (a swipe, a wheel turn, a mouse drag or a dot glide),
    the optional script adds the class "is-scrolling" to the track. The rules
    below then hold the buttons and photos in their resting look, with no
@@ -434,7 +462,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   9. PHONES (screens up to 40rem, about 640px wide)
+   10. PHONES (screens up to 40rem, about 640px wide)
    -------------------------------------------------------------------------- */
 
 @media (max-width: 40rem) {
@@ -445,7 +473,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   10. REDUCED MOTION
+   11. REDUCED MOTION
    Visitors who ask their device for less motion get no zoom, no rising text
    and no button animation. The highlight still follows the scroll position,
    because that is a direct result of the visitor's own scrolling.
@@ -476,7 +504,7 @@ body {
 
 
 /* --------------------------------------------------------------------------
-   11. A HELPER: HIDDEN TEXT
+   12. A HELPER: HIDDEN TEXT
    Text that screen readers can read but that nobody sees on the screen.
    Use it with class="visually-hidden".
    -------------------------------------------------------------------------- */

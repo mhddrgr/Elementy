@@ -12,7 +12,8 @@
    WHAT YOU DO NOT NEED IT FOR
    Touch screens (swipe), trackpads (sideways swipe) and the dots themselves
    all work without this script. To keep a page pure HTML and CSS, delete the
-   <script> line in index.html.
+   <script> line in index.html. This script never changes how a finger taps or
+   swipes, so buttons respond to touch in every case.
 
    HOW TO USE IT
    Put this line just before </body> on your page:
@@ -77,12 +78,15 @@
   var movedBy = 0;      // how far the mouse has moved: tells a drag apart from a click
 
   track.addEventListener('pointerdown', function (event) {
-    // Only the left mouse button. Touch is left to the browser.
+    // Every press starts from a clean state, touch included. This way a finger
+    // tap is never mistaken for the end of an earlier mouse drag.
+    movedBy = 0;
+
+    // Only the left mouse button starts a drag. Touch is left to the browser.
     if (event.pointerType !== 'mouse' || event.button !== 0) {
       return;
     }
     dragging = true;
-    movedBy = 0;
     pressX = event.clientX;
     lastX = event.clientX;
     pressScroll = track.scrollLeft;
@@ -91,7 +95,9 @@
 
   // Listen on the whole window, so the drag keeps working if the mouse leaves the slider.
   window.addEventListener('pointermove', function (event) {
-    if (!dragging) {
+    // Only the mouse drags the slides. Finger movement is ignored here,
+    // so swipes stay smooth and native.
+    if (!dragging || event.pointerType !== 'mouse') {
       return;
     }
     lastX = event.clientX;

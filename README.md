@@ -6,8 +6,9 @@ A minimal, full-screen hero slider built with plain HTML and CSS. Each slide is 
 
 ## Features
 
-- One full-screen slide per screen, with snapping, filling the whole width and height of the screen
-- Dots at the bottom centre of the main slider page: click one to jump to its slide, and the current slide is highlighted
+- One full-screen slide per screen, with snapping, covering the whole width and height of the screen
+- Dots at the bottom centre of the main slider page: tap or click one to jump to its slide, and the current slide is highlighted
+- Touch-friendly: dots and links are large enough to tap with a finger, and taps respond at once
 - Touch swipe and trackpad scrolling, with no script
 - Optional mouse wheel, mouse drag and smooth dot clicks (one small script)
 - Each slide links to its own detail page
@@ -45,6 +46,8 @@ A minimal, full-screen hero slider built with plain HTML and CSS. Each slide is 
    ```
 
 Change the paths if your files live in other folders.
+
+To place the slider inside a normal section of a page instead of covering the whole screen, change `position: fixed` in the `.hero` block of `css/hero.css` to `position: relative`, and give `.hero` a height such as `height: 100dvh;`.
 
 ## Customise
 

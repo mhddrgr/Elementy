@@ -4,8 +4,8 @@
 
    WHAT THIS FILE DOES
    Styles the page that opens when a slide is clicked (slides/slide-1.html and
-   the other slide pages): a full-screen photo, a title, a short text, a
-   feature list, and a top bar with a "back" link.
+   the other slide pages): a full-screen photo that always covers the screen,
+   a title, a short text, a feature list, and a top bar with a "back" link.
 
    HOW TO REUSE IT
    Link it in a page's <head>:
@@ -15,8 +15,8 @@
 
    CONTENTS
    1. Settings
-   2. Page basics
-   3. The photo and the dark fades
+   2. Page basics: no margins, and no page scrollbar
+   3. The photo and the dark fades (pinned to the screen)
    4. The top bar (back link and counter)
    5. The text block
    6. Entrance motion (plays once, when the page opens)
@@ -43,24 +43,37 @@
 
 /* --------------------------------------------------------------------------
    2. PAGE BASICS
+   The page has no margin and no scrollbar, so the photo covers the screen from
+   edge to edge. If the text is longer than the screen, the page still scrolls
+   with the mouse wheel, a trackpad, a touch or the keyboard.
    -------------------------------------------------------------------------- */
 
-/* Remove the browser's default page margin and match the page colour */
-html,
+html {
+  margin: 0;
+  padding: 0;
+  background: #0b0b0c;
+  color-scheme: dark;
+  scrollbar-width: none;              /* hide the page scrollbar (Firefox) */
+}
+
+html::-webkit-scrollbar {
+  display: none;                      /* hide the page scrollbar (Chrome, Edge, Safari) */
+}
+
 body {
   margin: 0;
+  padding: 0;
   background: #0b0b0c;
 }
 
-/* The page wrapper: it fills the screen and stacks its parts */
+/* The page wrapper: it is at least as tall as the screen, and stacks its parts */
 .detail {
   position: relative;
   display: flex;
-  flex-direction: column;             /* stack the children from top to bottom */
-  justify-content: flex-end;          /* push them toward the bottom */
-  min-height: 100vh;                  /* at least as tall as the screen */
-  min-height: 100dvh;                 /* same, adjusted for phone browser bars */
-  overflow: hidden;                   /* hide anything that sticks out */
+  flex-direction: column;
+  justify-content: flex-end;          /* push the text toward the bottom */
+  min-height: 100vh;                  /* at least as tall as the screen... */
+  min-height: 100dvh;                 /* ...adjusted for phone browser bars */
   isolation: isolate;                 /* keeps the layers inside in the right order */
   background: var(--detail-ink);
   color: var(--detail-text);
@@ -86,12 +99,14 @@ body {
 
 /* --------------------------------------------------------------------------
    3. THE PHOTO AND THE DARK FADES
+   "position: fixed" pins them to the screen. They always cover the whole
+   screen, even when the text is long and the page scrolls.
    -------------------------------------------------------------------------- */
 
 /* The photo. z-index: -2 puts it behind everything else on the page. */
 .detail__image {
-  position: absolute;
-  inset: 0;                           /* stretch over the whole page */
+  position: fixed;
+  inset: 0;                           /* stretch over the whole screen */
   z-index: -2;
   width: 100%;
   height: 100%;
@@ -102,7 +117,7 @@ body {
    link reads, and a darker one from the bottom, so the text reads. */
 .detail::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;                        /* above the photo, below the text */
   background:
@@ -143,8 +158,11 @@ body {
 
 /* The back link: small capitals with a line that draws in underneath on hover */
 .detail__back {
+  position: relative;
   padding-bottom: 0.25rem;
   color: var(--detail-text);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -153,26 +171,42 @@ body {
   /* The underline is a thin background line that starts at 0% width (invisible) */
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
-  background-position: 0 100%;       /* the line sits at the bottom of the link */
-  background-size: 0% 1px;           /* 0% wide means no line yet */
+  background-position: 0 100%;        /* the line sits at the bottom of the link */
+  background-size: 0% 1px;            /* 0% wide means no line yet */
   transition: background-size 0.6s var(--detail-ease);
 }
 
-.detail__back:hover,
+/* Mouse and trackpad: the full underline appears under the pointer.
+   Keyboard focus shows it too. */
+@media (hover: hover) and (pointer: fine) {
+  .detail__back:hover {
+    background-size: 100% 1px;        /* 100% wide means the full underline appears */
+  }
+}
+
 .detail__back:focus-visible {
-  background-size: 100% 1px;          /* 100% wide means the full underline appears */
+  background-size: 100% 1px;
+}
+
+/* An invisible area around the link, so a finger can hit it easily (about 50px tall) */
+.detail__back::after {
+  content: "";
+  position: absolute;
+  inset: -0.9rem -0.75rem;
 }
 
 
 /* --------------------------------------------------------------------------
    5. THE TEXT BLOCK
+   The padding here keeps the words away from the screen edges. It is sized
+   from the screen height, so most screens show the whole page without scrolling.
    -------------------------------------------------------------------------- */
 
 /* The box that holds the words. It sits above the photo and the fades. */
 .detail__content {
   position: relative;
   max-width: 44rem;                   /* never wider than this, which is easier to read */
-  padding: clamp(7rem, 24vh, 11rem) var(--detail-gutter) clamp(3rem, 9vh, 5rem);
+  padding: clamp(5rem, 16vh, 9rem) var(--detail-gutter) clamp(2.5rem, 8vh, 4.5rem);
 }
 
 /* The small label above the title, for example "01 · Earth" */
